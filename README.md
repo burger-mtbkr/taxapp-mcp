@@ -2,11 +2,11 @@
 
 # taxapp.nz MCP server
 
-Ask your AI app about your [Tax App](https://taxapp.nz) records in plain words: income, expenses, rental properties
+Ask your AI app about your [Tax App](https://taxapp.nz) records: income, expenses, rental properties
 and New Zealand tax. Where your organisation allows it, it can add and change records too.
 
 Tax App is a New Zealand app for households, sole traders and rental-property owners. It keeps income, expenses,
-contacts, rental properties and bank reconciliation in one place and works out indicative tax from Inland Revenue's
+contacts, rental properties and bank reconciliations, and estimates tax from Inland Revenue's
 rates. This MCP server is a remote server hosted by Tax App; this repository describes it and holds no code.
 
 - Server address: `https://mcp.taxapp.nz/mcp` (remote, Streamable HTTP)
@@ -57,7 +57,7 @@ reach.
 
 ## How to use it
 
-Ask in plain words, for example:
+For example, you can ask:
 
 - "What is my estimated tax for this year?"
 - "Which expenses did I record for the rental in March?"
@@ -79,7 +79,7 @@ dollars.
 | Area | Read | Add and change |
 |------|------|----------------|
 | Organisations | `list_organisations` | |
-| Choices | `list_choices` (income, expense and contact types, IRD return lines, in your own words) | |
+| Choices | `list_choices` (income, expense and contact types, IRD return lines, with your organisation's names for them) | |
 | Tax year | `get_tax_year_overview`, `get_tax_summary`, `get_profit_and_loss` | |
 | Income | `get_income_history`, `list_income`, `get_income_record` (a short stay with every detail, its GST treatment included) | `create_income` (commission, rent, tenant reimbursement, short stays and their refunds), `update_income` (including cancelling or reinstating a booking) |
 | Expenses | `list_expenses`, `get_expense_record`, `list_expense_accounts` | `create_expense`, `update_expense`, `create_expense_account`, `update_expense_account` |
@@ -91,10 +91,8 @@ dollars.
 
 Every tool is annotated: the read tools are read-only, the tools that change what is already there are marked
 destructive, and sending a report is marked as reaching outside Tax App. Adding and changing are refused unless an
-owner chose **Read, add and change records**, and never go beyond your own role. The AI app sends only what you tell
-it, such as dates, amounts and who paid: Tax App works out GST, KiwiSaver, ACC levy, tax and every total itself,
-exactly as it does on its own forms. Adding is safe to repeat: the same details sent again return the record already
-made. A change sends only the fields that change.
+owner chose **Read, add and change records**, and never go beyond your own role. Adding is safe to repeat: the same
+details sent again return the record already made. A change sends only the fields that change.
 
 ## What it cannot do
 
