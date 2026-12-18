@@ -63,6 +63,7 @@ For example, you can ask:
 - "Which expenses did I record for the rental in March?"
 - "Which bank transactions still need sorting?"
 - "Add a $120 plumber bill for 12 Smith Street."
+- "Add the bill in this email and attach its PDF."
 - "Add Jane Brown as a tenant at 12 Smith Street from 1 May at $650 a week."
 - "The rent at 12 Smith Street goes up to $680 a week from 1 June."
 - "Change last week's commission payment to $1,250."
@@ -81,8 +82,8 @@ dollars.
 | Organisations | `list_organisations` | |
 | Choices | `list_choices` (income, expense and contact types, IRD return lines, with your organisation's names for them) | |
 | Tax year | `get_tax_year_overview`, `get_tax_summary`, `get_profit_and_loss` | |
-| Income | `get_income_history`, `list_income`, `get_income_record` (a short stay with every detail, its GST treatment included) | `create_income` (commission, rent, tenant reimbursement, short stays and their refunds), `update_income` (including cancelling or reinstating a booking) |
-| Expenses | `list_expenses`, `get_expense_record`, `list_expense_accounts` | `create_expense`, `update_expense`, `create_expense_account`, `update_expense_account` |
+| Income | `get_income_history`, `list_income`, `get_income_record` (a short stay with every detail, its GST treatment included) | `create_income` (commission, rent, tenant reimbursement, short stays and their refunds), `update_income` (including cancelling or reinstating a booking), `attach_file_to_income`, `create_income_file_upload_link` (keep a payslip or remittance with the record) |
+| Expenses | `list_expenses`, `get_expense_record`, `list_expense_accounts` | `create_expense`, `update_expense`, `attach_file_to_expense`, `create_expense_file_upload_link` (keep the bill with the record), `create_expense_account`, `update_expense_account` |
 | Contacts | `list_contacts`, `list_contact_types` | `create_contact`, `update_contact` (with an owner's or partnership's GST registration), `set_contact_paye_salary`, `set_contact_acc_classifications`, `create_contact_type`, `update_contact_type` |
 | Rental properties | `list_properties` (with what each is used for, floor area, tenancies and short-stay GST setup), `get_rental_report` | `create_property`, `update_property` (long-term rental, short stays or family home; floor area, the family home on a short stay's land and the rooms of it guests share; who is registered for short-stay GST, and the day a change applies from), `create_tenancy`, `update_tenancy` |
 | Savings | `get_savings_plan` | `update_savings_plan` |
@@ -92,7 +93,9 @@ dollars.
 Every tool is annotated: the read tools are read-only, the tools that change what is already there are marked
 destructive, and sending a report is marked as reaching outside Tax App. Adding and changing are refused unless an
 owner chose **Read, add and change records**, and never go beyond your own role. Adding is safe to repeat: the same
-details sent again return the record already made. A change sends only the fields that change.
+details sent again return the record already made, and a file the record already keeps is not attached twice. Files are
+sent inline (up to 3 MB) or through a five-minute upload link (up to 25 MB), and are only ever added. A change sends
+only the fields that change.
 
 ## What it cannot do
 
